@@ -1,0 +1,125 @@
+# omnipost Lite 用户配置模板
+# 用法：首次初始化时复制为本机的 profile.yaml（建议放在 ./omnipost-data/profile.yaml），再按实际情况填写。
+# 以下配置仅在首次初始化时填写一次，后续日常使用直接自动沿用，无需重复选择；以后随时可按需调整。
+# 本文件只放配置，不要写入密码、Cookie、Token 等任何凭据。
+
+schema_version: 1
+edition: "lite"
+
+# ---------- Step 0：账号基础信息 ----------
+account:
+  # 账号对外名称（仅用于生成结尾署名等文案，可留空）
+  name: "{{account_name}}"
+  # 垂直领域，例如：AI 工具 / 数码 / 职场 / 教育 / 生活方式
+  domain: "{{domain}}"
+  # 目标受众描述
+  audience: "{{target_audience}}"
+  # 内容语言
+  language: "zh-CN"
+  # 时区，用于所有频次与时段配置
+  timezone: "Asia/Shanghai"
+
+persona:
+  # 人设一句话描述
+  description: "{{persona_description}}"
+  # 语气，例如：客观、口语化、克制
+  tone: ["客观", "口语化"]
+  # 口吻禁区：不希望出现的表达
+  tone_taboos:
+    - "夸大宣传"
+    - "标题党"
+  # 结尾署名，可留空；分发到禁止站外引流的平台时会自动去掉
+  ending_signature: ""
+
+# ---------- Step 0：平台 ----------
+platforms:
+  # 主平台：wechat-mp / xiaohongshu（其他平台可自建规则文件后加入）
+  primary: "wechat-mp"
+  # 副平台：主平台审核通过后，逐个做准入评估
+  secondary:
+    - "xiaohongshu"
+  # 各平台规则文件（风格 + 合规红线 + 自检清单）
+  rules_dir: "references/platform-rules"
+
+# ---------- Step 0：排版与配图风格（只在首次初始化时按选中平台配置一次） ----------
+# use_defaults: true 表示沿用 references/platform-rules/<platform>.md 中的内置默认预设；
+# 需要自定义时设为 false，并在 overrides 中只写要改的字段。
+styles:
+  wechat-mp:
+    type: text
+    use_defaults: true
+    overrides: {}
+    # 示例：
+    # overrides:
+    #   body_font_size_px: 16
+    #   line_height: 1.75
+  xiaohongshu:
+    type: text
+    use_defaults: true
+    overrides: {}
+
+# 各平台合集（按需填写）
+collections:
+  wechat-mp: []
+  xiaohongshu: []
+
+# ---------- Step 1：信源入口监控 ----------
+sources:
+  # 国外信源连通性预检目标（逐项检测，不要删减）
+  preflight_targets: ["x", "github", "huggingface", "google"]
+  # 最近一次预检结果由 Skill 写入：reachable / unreachable / api_only
+  preflight_last_result: {}
+  # 第一级：监控范围 domestic / overseas / both
+  scope: "both"
+  # 第二级：选中的信源渠道（从 references/sources-catalog.md 推荐项中勾选）
+  domestic: []
+  overseas: []
+  # 用户自定义补充的信源
+  custom: []
+  # 示例：
+  # custom:
+  #   - name: "{{source_name}}"
+  #     type: "rss"        # rss / website / account / community / api
+  #     url: "{{source_url}}"
+
+# Step 1：监控频次与时段
+monitoring:
+  # 推荐预设：overseas_frequent（国外快讯高频/全天）、domestic_twice_daily（国内早晚各一次）
+  preset: "domestic_twice_daily"
+  overseas:
+    mode: "frequent"
+    interval_hours: 3
+    active_hours: "00:00-23:59"
+  domestic:
+    mode: "scheduled"
+    times: ["08:30", "18:30"]
+  weekend_enabled: true
+
+# Step 1：硬过滤门禁
+filters:
+  freshness_window_hours: 12     # 默认 6–12 小时
+  first_hand_only: true          # 只保留一手首发
+  drop_roundups: true            # 剔除二手汇总 / 盘点 / 搬运帖
+  deduplicate_against_history: true
+  require_original_source_url: true
+  never_fabricate: true
+
+# ---------- Step 6：发布安全阀（不建议修改） ----------
+publishing:
+  draft_only_by_default: true
+  auto_publish: false
+  paid_promotion: false
+  delete_old_drafts_without_approval: false
+  surface_qr_code_immediately: true
+
+# ---------- Step 7：发后数据监控与复盘 ----------
+review:
+  preset: "relative_checkpoints"
+  checkpoints:
+    - { at: "T+3h", purpose: "初检" }
+    - { at: "T+9h", purpose: "跟踪" }
+    - { at: "T+24h", purpose: "完整复盘" }
+  auto_stop_after: "T+24h"
+  # 自定义固定时段示例：
+  # fixed_times: ["10:00", "21:00"]
+  fixed_times: []
