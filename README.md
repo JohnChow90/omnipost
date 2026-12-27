@@ -69,6 +69,23 @@ omnipost-lite/
 
 新增平台时，在 `references/platform-rules/` 下新建 `<platform>.md`，写明该平台的风格默认预设、合规红线和自检清单，并在 `profile.yaml` 的平台列表中加入它。
 
+## 可视化数据驾驶舱预览（Pro 版）
+
+Pro 版的 Step 7 会把发后复盘数据做成可离线打开、手机与电脑自适应的数据驾驶舱；下方截图使用已脱敏的示例数据（Example Data）。
+
+<table>
+  <tr>
+    <td width="68%" valign="top">
+      <img src="docs/images/dashboard-desktop.png" alt="多平台数据驾驶舱桌面端视图（示例数据）" />
+      <p align="center">桌面端视图（示例数据）</p>
+    </td>
+    <td width="32%" valign="top">
+      <img src="docs/images/dashboard-mobile.png" alt="多平台数据驾驶舱手机端自适应视图（示例数据）" />
+      <p align="center">手机端自适应视图（示例数据）</p>
+    </td>
+  </tr>
+</table>
+
 ## Lite vs Pro
 
 | 能力 | Lite（开源免费） | Pro（商业完整版） |
@@ -86,6 +103,7 @@ omnipost-lite/
 | 扩展高价值国内外信源目录 | — | ✅ |
 | 完整 T+3h / T+9h / T+24h 归因复盘模板 | — | ✅ |
 | `state/` 三层自进化 + 定期蒸馏升格（越跑越准） | — | ✅ |
+| 可视化多平台数据驾驶舱（手机 / 电脑自适应，单文件离线可用） | — | ✅ |
 
 **获取 Pro 版**：如需商业完整版（Pro），请联系作者获取。
 
